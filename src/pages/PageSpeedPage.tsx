@@ -18,6 +18,8 @@ import {
   CheckCircle2,
   Wrench,
 } from 'lucide-react';
+import AdsterraNativeBanner from '../components/adstera/AdsterraNativeBanner';
+import ResponsiveBannerSlot from '../components/adstera/ResponsiveBannerSlot';
 
 interface LabMetricItem {
   id: string;
@@ -169,6 +171,10 @@ export function PageSpeedPage() {
   };
 
   return (
+<>
+{/* Adstera banner */}
+<ResponsiveBannerSlot/>
+
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
       {/* Header */}
       <div className="bg-white dark:bg-[#111625] rounded-2xl p-6 sm:p-8 border border-slate-200/90 dark:border-slate-800/90 shadow-xs transition-colors">
@@ -571,5 +577,9 @@ export function PageSpeedPage() {
         </div>
       )}
     </div>
+
+{/* Adsterra NativeBanner */}
+    <AdsterraNativeBanner/>
+    </>
   );
 }

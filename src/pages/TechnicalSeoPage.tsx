@@ -21,6 +21,8 @@ import {
   ArrowRight,
   Info,
 } from 'lucide-react';
+import ResponsiveBannerSlot from '../components/adstera/ResponsiveBannerSlot';
+import AdsterraNativeBanner from '../components/adstera/AdsterraNativeBanner';
 
 export function TechnicalSeoPage() {
   const { sharedUrl, setSharedUrl, cachedReport, setCachedReport } = useNavigation();
@@ -234,6 +236,10 @@ export function TechnicalSeoPage() {
     : [];
 
   return (
+    <>
+{/* Adstera banner */}
+<ResponsiveBannerSlot/>
+
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
       {/* Title Card */}
       <div className="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm transition-colors">
@@ -547,5 +553,9 @@ export function TechnicalSeoPage() {
         </div>
       )}
     </div>
+
+    {/* Adsterra NativeBanner */}
+    <AdsterraNativeBanner/>
+    </>
   );
 }

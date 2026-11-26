@@ -2,6 +2,8 @@ import React, { useState } from 'react';
 import { useNavigation } from '../context/NavigationContext';
 import { Link2, Search, Loader2, AlertCircle, CheckCircle2, Download, Filter, ExternalLink, RefreshCw } from 'lucide-react';
 import { BrokenLinkItem } from '../types/seo';
+import ResponsiveBannerSlot from '../components/adstera/ResponsiveBannerSlot';
+import AdsterraNativeBanner from '../components/adstera/AdsterraNativeBanner';
 
 export function BrokenLinkPage() {
   const { sharedUrl } = useNavigation();
@@ -68,6 +70,10 @@ export function BrokenLinkPage() {
   };
 
   return (
+<>
+{/* Adstera banner */}
+<ResponsiveBannerSlot/>
+
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
       {/* Header */}
       <div className="bg-white dark:bg-[#111625] rounded-2xl p-6 sm:p-8 border border-slate-200/90 dark:border-slate-800/90 shadow-xs transition-colors">
@@ -320,5 +326,9 @@ export function BrokenLinkPage() {
         </div>
       )}
     </div>
+
+{/* Adsterra NativeBanner */}
+    <AdsterraNativeBanner/>
+    </>
   );
 }

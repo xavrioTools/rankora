@@ -36,6 +36,8 @@ import {
   ChevronLeft,
   ChevronRight,
 } from 'lucide-react';
+import ResponsiveBannerSlot from '../components/adstera/ResponsiveBannerSlot';
+import AdsterraNativeBanner from '../components/adstera/AdsterraNativeBanner';
 
 interface RecentAuditItem {
   url: string;
@@ -257,6 +259,7 @@ export function HomePage() {
 
   return (
     <div className="space-y-20 pb-24">
+
       {/* 1. HERO SECTION */}
       <section className="relative pt-10 sm:pt-16 pb-8 overflow-hidden">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
@@ -326,6 +329,10 @@ export function HomePage() {
                 </button>
               </div>
             </div>
+
+
+{/* Adstera banner */}
+<ResponsiveBannerSlot/>
 
             {/* Recent Audit History Strip */}
             {recentAudits.length > 0 && (
@@ -436,8 +443,6 @@ export function HomePage() {
       </section>
 
 
-
-
       {/* 3. TRUST SECTION */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Trust Cards Grid */}
@@ -470,6 +475,9 @@ export function HomePage() {
 
       {/* SEO PERFORMANCE TRACKER DASHBOARD */}
       <SeoPerformanceTracker />
+
+      {/* Adstera NativeBanner */}
+      <AdsterraNativeBanner/>
 
       {/* 4. TOOLS DIRECTORY SECTION */}
       <section id="tools-directory" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 scroll-mt-12">

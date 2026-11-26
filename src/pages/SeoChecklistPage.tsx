@@ -25,6 +25,8 @@ import {
   HelpCircle,
   TrendingUp,
 } from 'lucide-react';
+import ResponsiveBannerSlot from '../components/adstera/ResponsiveBannerSlot';
+import AdsterraNativeBanner from '../components/adstera/AdsterraNativeBanner';
 
 export interface ChecklistItem {
   id: string;
@@ -438,6 +440,10 @@ export function SeoChecklistPage() {
   const rank = getRankBadge(overallPercentage);
 
   return (
+<>
+{/* Adsterra NativeBanner */}
+    <AdsterraNativeBanner/>
+
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
       {/* Title Card */}
       <div className="bg-white dark:bg-[#111625] rounded-2xl p-6 sm:p-8 border border-slate-200/90 dark:border-slate-800/90 shadow-xs transition-colors">
@@ -615,8 +621,12 @@ export function SeoChecklistPage() {
         </div>
       </div>
 
+{/* Adstera banner */}
+<ResponsiveBannerSlot/>
+
       {/* Checklist Sections by Category */}
       <div className="space-y-6">
+
         {CATEGORIES.filter((cat) => selectedCategory === 'all' || selectedCategory === cat.id).map((category) => {
           const categoryItems = filteredItems.filter((i) => i.categoryId === category.id);
           if (categoryItems.length === 0 && (selectedCategory !== 'all' || searchQuery || selectedStatus !== 'all')) {
@@ -630,12 +640,15 @@ export function SeoChecklistPage() {
           const CategoryIcon = category.icon;
 
           return (
+
             <div
               key={category.id}
               className="bg-white dark:bg-[#111625] rounded-2xl p-6 sm:p-8 border border-slate-200/90 dark:border-slate-800/90 shadow-xs space-y-4"
             >
               {/* Category Header */}
+        
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-100 dark:border-slate-800">
+                
                 <div className="flex items-start sm:items-center gap-3">
                   <div className={`p-2.5 rounded-2xl border ${category.color}`}>
                     <CategoryIcon className="w-5 h-5" />
@@ -649,8 +662,8 @@ export function SeoChecklistPage() {
                     </h2>
                     <p className="text-xs text-slate-500">{category.desc}</p>
                   </div>
+                
                 </div>
-
                 <button
                   onClick={() => handleMarkCategoryAll(category.id)}
                   className="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline self-start sm:self-auto"
@@ -658,8 +671,9 @@ export function SeoChecklistPage() {
                   {isAllCatCompleted ? 'Uncheck All in Category' : 'Mark All Done in Category'}
                 </button>
               </div>
-
+            
               {/* Items List */}
+            
               <div className="space-y-3">
                 {categoryItems.map((item) => {
                   const isChecked = completedIds.includes(item.id);
@@ -701,7 +715,6 @@ export function SeoChecklistPage() {
                             >
                               {item.title}
                             </span>
-
                             {/* Priority Badge */}
                             {item.priority === 'high' && (
                               <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-red-100 text-red-800 dark:bg-red-950 dark:text-red-300">
@@ -718,8 +731,8 @@ export function SeoChecklistPage() {
                                 Medium Priority
                               </span>
                             )}
+                          
                           </div>
-
                           <p
                             className={`text-xs leading-relaxed ${
                               isChecked
@@ -731,7 +744,6 @@ export function SeoChecklistPage() {
                           </p>
                         </div>
                       </div>
-
                       {/* Tool launch shortcut if available */}
                       {item.toolId && item.toolName && (
                         <button
@@ -747,14 +759,20 @@ export function SeoChecklistPage() {
                           <ExternalLink className="w-3 h-3" />
                         </button>
                       )}
+                    
                     </div>
+                  
                   );
                 })}
+              
               </div>
+  
             </div>
           );
         })}
       </div>
+
     </div>
+    </>
   );
 }

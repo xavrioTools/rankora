@@ -3,6 +3,8 @@ import { useNavigation } from '../context/NavigationContext';
 import { AuditReportView } from '../components/AuditReportView';
 import { Search, Loader2, AlertCircle, Sparkles, ArrowRight, ShieldCheck, CheckCircle2, Layers } from 'lucide-react';
 import { ToolPageLayout } from '../components/ToolPageLayout';
+import ResponsiveBannerSlot from '../components/adstera/ResponsiveBannerSlot';
+import AdsterraNativeBanner from '../components/adstera/AdsterraNativeBanner';
 
 
 export function WebsiteAuditPage() {
@@ -54,11 +56,17 @@ export function WebsiteAuditPage() {
   };
 
   return (
+    <>
+
+{/* Adstera banner */}
+<ResponsiveBannerSlot/>
+
     <ToolPageLayout
       title="Free SEO Website Audit Tool"
       description="Run an in-depth audit of any public website or webpage. We inspect technical response headers, meta elements, heading hierarchies, image alt attributes, robots/sitemap accessibility, OpenGraph social cards, and structured schemas."
       icon={<><ShieldCheck className="w-3.5 h-3.5" /><span>Comprehensive 360° Health Scan</span></>}
     >
+      
       {/* Input Form */}
       <form
         onSubmit={(e) => {
@@ -188,6 +196,10 @@ export function WebsiteAuditPage() {
         </div>
       )}
     </ToolPageLayout>
+
+{/* Adsterra NativeBanner */}
+    <AdsterraNativeBanner/>
+    </>
   );
 }
 

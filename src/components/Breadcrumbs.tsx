@@ -60,6 +60,7 @@ export function Breadcrumbs() {
       <span className="font-semibold text-slate-900 dark:text-white truncate">
         {current.title}
       </span>
+      
     </nav>
   );
 }

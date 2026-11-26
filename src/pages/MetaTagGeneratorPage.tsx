@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
 import { Share2, Copy, Check, Search, Eye, Globe, Sparkles } from 'lucide-react';
+import ResponsiveBannerSlot from '../components/adstera/ResponsiveBannerSlot';
+import AdsterraNativeBanner from '../components/adstera/AdsterraNativeBanner';
 
 export function MetaTagGeneratorPage() {
   const [title, setTitle] = useState('Rankora – Smarter SEO. Open to Everyone.');
@@ -43,6 +45,11 @@ export function MetaTagGeneratorPage() {
   };
 
   return (
+<>
+
+{/* Adsterra NativeBanner */}
+    <AdsterraNativeBanner/>
+
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
       {/* Header */}
       <div className="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm transition-colors">
@@ -59,6 +66,9 @@ export function MetaTagGeneratorPage() {
           </p>
         </div>
       </div>
+
+{/* Adstera banner */}
+<ResponsiveBannerSlot/>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
         {/* Form Inputs */}
@@ -279,5 +289,7 @@ export function MetaTagGeneratorPage() {
         </div>
       </div>
     </div>
+
+    </>
   );
 }

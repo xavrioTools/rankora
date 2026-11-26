@@ -27,6 +27,8 @@ import {
   Shield,
   Columns,
 } from 'lucide-react';
+import ResponsiveBannerSlot from '../components/adstera/ResponsiveBannerSlot';
+import AdsterraNativeBanner from '../components/adstera/AdsterraNativeBanner';
 
 export function ContentSeoPage() {
   const { sharedUrl } = useNavigation();
@@ -139,6 +141,10 @@ As an internet marketing strategy, SEO considers how search engines work, the co
   };
 
   return (
+<>
+{/* Adstera banner */}
+<ResponsiveBannerSlot/>
+
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
       {/* Header Banner */}
       <div className="bg-white dark:bg-[#111625] rounded-2xl p-6 sm:p-8 border border-slate-200/90 dark:border-slate-800/90 shadow-xs transition-colors">
@@ -755,5 +761,9 @@ As an internet marketing strategy, SEO considers how search engines work, the co
         </div>
       )}
     </div>
+
+{/* Adsterra NativeBanner */}
+    <AdsterraNativeBanner/>
+    </>
   );
 }

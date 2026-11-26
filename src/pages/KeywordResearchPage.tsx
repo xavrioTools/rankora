@@ -2,6 +2,8 @@ import React, { useState } from 'react';
 import { KeyRound, Search, Loader2, Download, Filter, AlertTriangle, Info, Clock } from 'lucide-react';
 import { KeywordResult } from '../types/seo';
 import { ToolPageLayout } from '../components/ToolPageLayout';
+import ResponsiveBannerSlot from '../components/adstera/ResponsiveBannerSlot';
+import AdsterraNativeBanner from '../components/adstera/AdsterraNativeBanner';
 
 export function KeywordResearchPage() {
   const [query, setQuery] = useState('seo audit');
@@ -64,6 +66,10 @@ export function KeywordResearchPage() {
   };
 
   return (
+<>
+{/* Adsterra NativeBanner */}
+    <AdsterraNativeBanner/>
+
     <ToolPageLayout
       title="Keyword Research Tool"
       description="Discover genuine search terms directly from Google Autocomplete with rule-based search intent classification (Informational, Commercial, Transactional, Navigational)."
@@ -247,5 +253,9 @@ export function KeywordResearchPage() {
         </div>
       )}
     </ToolPageLayout>
+
+{/* Adstera banner */}
+<ResponsiveBannerSlot/>
+    </>
   );
 }

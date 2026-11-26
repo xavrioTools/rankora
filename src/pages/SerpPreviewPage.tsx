@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
 import { Search, Smartphone, Monitor, Star, Globe, AlertCircle, CheckCircle2 } from 'lucide-react';
+import AdsterraNativeBanner from '../components/adstera/AdsterraNativeBanner';
+import ResponsiveBannerSlot from '../components/adstera/ResponsiveBannerSlot';
 
 export function SerpPreviewPage() {
   const [device, setDevice] = useState<'desktop' | 'mobile'>('desktop');
@@ -29,6 +31,8 @@ export function SerpPreviewPage() {
   }
 
   return (
+<>
+
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
       {/* Header */}
       <div className="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm transition-colors">
@@ -45,6 +49,9 @@ export function SerpPreviewPage() {
           </p>
         </div>
       </div>
+
+{/* Adsterra NativeBanner */}
+    <AdsterraNativeBanner/>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
         {/* Input Configuration */}
@@ -238,5 +245,9 @@ export function SerpPreviewPage() {
         </div>
       </div>
     </div>
+
+{/* Adstera banner */}
+<ResponsiveBannerSlot/>
+    </>
   );
 }

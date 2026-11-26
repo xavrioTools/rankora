@@ -2,6 +2,8 @@ import React, { useState } from 'react';
 import { ScoreGauge } from '../components/ScoreGauge';
 import { Users, Loader2, Trophy, Plus, Trash2, AlertCircle, Sparkles, CheckCircle2, ArrowRight } from 'lucide-react';
 import { AuditReport } from '../types/seo';
+import ResponsiveBannerSlot from '../components/adstera/ResponsiveBannerSlot';
+import AdsterraNativeBanner from '../components/adstera/AdsterraNativeBanner';
 
 export function CompetitorSeoPage() {
   const [urlUser, setUrlUser] = useState('');
@@ -117,6 +119,10 @@ export function CompetitorSeoPage() {
   const contentGaps = getCompetitorContentGaps();
 
   return (
+<>
+{/* Adsterra NativeBanner */}
+    <AdsterraNativeBanner/>
+
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
       {/* Header */}
       <div className="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm transition-colors">
@@ -400,5 +406,9 @@ export function CompetitorSeoPage() {
         </div>
       )}
     </div>
+
+{/* Adstera banner */}
+<ResponsiveBannerSlot/>
+    </>
   );
 }

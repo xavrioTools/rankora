@@ -25,6 +25,8 @@ import {
   normalizePriority,
   normalizeSitemapUrl,
 } from '../utils/sitemap';
+import AdsterraNativeBanner from '../components/adstera/AdsterraNativeBanner';
+import ResponsiveBannerSlot from '../components/adstera/ResponsiveBannerSlot';
 
 const getTodayIsoDate = () => new Date().toISOString().split('T')[0];
 
@@ -343,6 +345,9 @@ export function XmlSitemapPage() {
   };
 
   return (
+<>
+
+
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
       {/* Header */}
       <div className="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm transition-colors">
@@ -359,6 +364,10 @@ export function XmlSitemapPage() {
           </p>
         </div>
       </div>
+
+
+{/* Adsterra NativeBanner */}
+    <AdsterraNativeBanner/>
 
       {/* Auto-Extract from Live Website Banner */}
       <div className="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm">
@@ -714,5 +723,9 @@ export function XmlSitemapPage() {
         </div>
       </div>
     </div>
+
+    {/* Adstera banner */}
+<ResponsiveBannerSlot/>
+    </>
   );
 }

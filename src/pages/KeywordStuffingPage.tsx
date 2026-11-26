@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
 import { Flame, AlertTriangle, CheckCircle2, Search, ArrowRight, ShieldAlert, Sparkles } from 'lucide-react';
+import AdsterraNativeBanner from '../components/adstera/AdsterraNativeBanner';
+import ResponsiveBannerSlot from '../components/adstera/ResponsiveBannerSlot';
 
 export function KeywordStuffingPage() {
   const [content, setContent] = useState(
@@ -59,6 +61,10 @@ export function KeywordStuffingPage() {
   const isStuffed = targetDensity > 3.0 || stuffedSingles.length > 0 || stuffedPairs.length > 0;
 
   return (
+    <>
+{/* Adstera banner */}
+<ResponsiveBannerSlot/>
+
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
       {/* Header */}
       <div className="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm transition-colors">
@@ -74,7 +80,6 @@ export function KeywordStuffingPage() {
             Repeatedly repeating keywords disrupts user experience and triggers algorithmic demotions from Google’s Helpful Content and spam systems. Verify keyword frequency safe thresholds (recommended below 2.5%).
           </p>
         </div>
-
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-6">
           <div className="sm:col-span-2">
             <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">
@@ -88,7 +93,6 @@ export function KeywordStuffingPage() {
               className="w-full p-3.5 bg-slate-50 dark:bg-slate-800/60 border border-slate-300 dark:border-slate-700 rounded-2xl text-slate-900 dark:text-white placeholder-slate-400 text-sm outline-none focus:ring-2 focus:ring-amber-500 font-sans"
             />
           </div>
-
           <div>
             <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">
               Target Keyword Focus
@@ -151,6 +155,9 @@ export function KeywordStuffingPage() {
             </div>
           )}
         </div>
+
+{/* Adsterra NativeBanner */}
+    <AdsterraNativeBanner/>
 
         {/* 2-Word and Single Word Stuffed phrases */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -236,5 +243,8 @@ export function KeywordStuffingPage() {
         </div>
       </div>
     </div>
+
+    
+    </>
   );
 }

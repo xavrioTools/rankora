@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
 import { Compass, Search, Loader2, Copy, Check, HelpCircle, AlertTriangle, Clock } from 'lucide-react';
+import AdsterraNativeBanner from '../components/adstera/AdsterraNativeBanner';
+import ResponsiveBannerSlot from '../components/adstera/ResponsiveBannerSlot';
 
 export function KeywordSuggestionsPage() {
   const [query, setQuery] = useState('react web development');
@@ -43,6 +45,10 @@ export function KeywordSuggestionsPage() {
   };
 
   return (
+<>
+{/* Adsterra NativeBanner */}
+    <AdsterraNativeBanner/>
+
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
       {/* Header */}
       <div className="bg-white dark:bg-[#111625] rounded-2xl p-6 sm:p-8 border border-slate-200/90 dark:border-slate-800/90 shadow-xs transition-colors">
@@ -173,5 +179,9 @@ export function KeywordSuggestionsPage() {
         </div>
       )}
     </div>
+
+{/* Adstera banner */}
+<ResponsiveBannerSlot/>
+    </>
   );
 }

@@ -17,6 +17,8 @@ import {
   ChevronDown,
 } from 'lucide-react';
 import { exportSchemaToPdf } from '../services/pdfExportService';
+import AdsterraNativeBanner from '../components/adstera/AdsterraNativeBanner';
+import ResponsiveBannerSlot from '../components/adstera/ResponsiveBannerSlot';
 
 interface CollapsibleSectionProps {
   title: string;
@@ -739,6 +741,8 @@ export function SchemaGeneratorPage() {
   };
 
   return (
+<>
+
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
       {/* Header */}
       <div className="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm transition-colors">
@@ -818,6 +822,9 @@ export function SchemaGeneratorPage() {
           </div>
         )}
       </div>
+
+{/* Adsterra NativeBanner */}
+    <AdsterraNativeBanner/>
 
       {activeToolTab === 'validator' ? (
         <div className="space-y-6">
@@ -2685,5 +2692,9 @@ export function SchemaGeneratorPage() {
       </div>
       )}
     </div>
+
+{/* Adstera banner */}
+<ResponsiveBannerSlot/>
+    </>
   );
 }
